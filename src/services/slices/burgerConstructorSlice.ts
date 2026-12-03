@@ -1,7 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 import type { PayloadAction } from '@reduxjs/toolkit';
-import type { RootState } from '@services/store';
 import type {
   TConstructorIngredient,
   TConstructorState,
@@ -57,15 +56,16 @@ export const burgerConstructorSlice = createSlice({
       state.ingredients = [];
     },
   },
+  selectors: {
+    selectConstructorBun: (state): TConstructorIngredient | null => state.bun,
+    selectConstructorIngredients: (state): TConstructorIngredient[] => state.ingredients,
+  },
 });
 
 export const { addIngredient, removeIngredient, moveIngredient, clearConstructor } =
   burgerConstructorSlice.actions;
 
-export const selectConstructorBun = (state: RootState): TConstructorIngredient | null =>
-  state.burgerConstructor.bun;
-export const selectConstructorIngredients = (
-  state: RootState
-): TConstructorIngredient[] => state.burgerConstructor.ingredients;
+export const { selectConstructorBun, selectConstructorIngredients } =
+  burgerConstructorSlice.selectors;
 
 export default burgerConstructorSlice.reducer;

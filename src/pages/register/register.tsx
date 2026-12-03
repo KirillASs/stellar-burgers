@@ -1,6 +1,5 @@
 import { RegisterUI } from '@ui-pages';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 import {
   clearUserError,
@@ -18,7 +17,6 @@ export const Register = (): React.JSX.Element => {
   const [password, setPassword] = useState('');
 
   const dispatch = useDispatch();
-  const navigate = useNavigate();
   const errorText = useSelector(selectUserError) ?? '';
 
   const handleSubmit = (e: SyntheticEvent): void => {
@@ -26,10 +24,7 @@ export const Register = (): React.JSX.Element => {
     dispatch(clearUserError());
     void dispatch(registerUser({ name: userName, email, password }))
       .unwrap()
-      .then(() => {
-        void navigate('/', { replace: true });
-      })
-      .catch(() => undefined);
+      .catch((err) => console.error('Ошибка регистрации:', err));
   };
 
   return (
