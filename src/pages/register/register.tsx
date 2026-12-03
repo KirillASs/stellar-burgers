@@ -1,18 +1,35 @@
 import { RegisterUI } from '@ui-pages';
-import { type SyntheticEvent, useState } from 'react';
+import { useState } from 'react';
 
+import {
+  clearUserError,
+  registerUser,
+  selectUserError,
+} from '@services/slices/userSlice';
+import { useDispatch, useSelector } from '@services/store';
+
+import type { SyntheticEvent } from 'react';
+
+// пометка
 export const Register = (): React.JSX.Element => {
   const [userName, setUserName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
+  const dispatch = useDispatch();
+  const errorText = useSelector(selectUserError) ?? '';
+
   const handleSubmit = (e: SyntheticEvent): void => {
     e.preventDefault();
+    dispatch(clearUserError());
+    void dispatch(registerUser({ name: userName, email, password }))
+      .unwrap()
+      .catch((err) => console.error('Ошибка регистрации:', err));
   };
 
   return (
     <RegisterUI
-      errorText=""
+      errorText={errorText}
       email={email}
       userName={userName}
       password={password}

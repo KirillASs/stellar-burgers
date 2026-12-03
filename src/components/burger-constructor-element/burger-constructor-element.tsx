@@ -1,6 +1,12 @@
 import { BurgerConstructorElementUI } from '@ui';
 import { memo } from 'react';
 
+import {
+  moveIngredient,
+  removeIngredient,
+} from '@services/slices/burgerConstructorSlice';
+import { useDispatch } from '@services/store';
+
 import type { BurgerConstructorElementProps } from './type';
 
 export const BurgerConstructorElement = memo(function BurgerConstructorElement({
@@ -8,16 +14,22 @@ export const BurgerConstructorElement = memo(function BurgerConstructorElement({
   index,
   totalItems,
 }: BurgerConstructorElementProps): React.JSX.Element {
+  const dispatch = useDispatch();
+
   const handleMoveDown = (): void => {
-    // TODO
+    if (index < totalItems - 1) {
+      dispatch(moveIngredient({ fromIndex: index, toIndex: index + 1 }));
+    }
   };
 
   const handleMoveUp = (): void => {
-    // TODO
+    if (index > 0) {
+      dispatch(moveIngredient({ fromIndex: index, toIndex: index - 1 }));
+    }
   };
 
   const handleClose = (): void => {
-    // TODO
+    dispatch(removeIngredient(ingredient.id));
   };
 
   return (
