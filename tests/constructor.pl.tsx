@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 const harPath = path.resolve('tests/hars/api.har');
 
 const addIngredientByName = async (page: Page, name: string): Promise<void> => {
-  const card = page.getByRole('listitem').filter({ hasText: name }).first();
+  const card = page.getByRole('listitem').filter({ hasText: name });
   await card.getByRole('button', { name: /добавить/i }).click();
 };
 
@@ -14,7 +14,6 @@ test.describe('stellar burger constructor e2e', () => {
     await page.routeFromHAR(harPath, {
       url: /\/api\/(ingredients|auth\/user|orders)(\?.*)?$/,
       update: false,
-      notFound: 'fallback',
     });
 
     await page.goto('/');
@@ -24,10 +23,16 @@ test.describe('stellar burger constructor e2e', () => {
     await addIngredientByName(page, 'Краторная булка N-200i');
     await addIngredientByName(page, 'Биокотлета из марсианской Магнолии');
 
-    await expect(page.getByText(/Краторная булка N-200i \(верх\)/i)).toBeVisible();
-    await expect(page.getByText(/Краторная булка N-200i \(низ\)/i)).toBeVisible();
+    const constructorSection = page.getByTestId('constructor');
+
     await expect(
-      page.getByText('Биокотлета из марсианской Магнолии').nth(1)
+      constructorSection.getByText(/Краторная булка N-200i \(верх\)/i)
+    ).toBeVisible();
+    await expect(
+      constructorSection.getByText(/Краторная булка N-200i \(низ\)/i)
+    ).toBeVisible();
+    await expect(
+      constructorSection.getByText('Биокотлета из марсианской Магнолии')
     ).toBeVisible();
   });
 
@@ -37,7 +42,6 @@ test.describe('stellar burger constructor e2e', () => {
     await page
       .getByRole('listitem')
       .filter({ hasText: 'Биокотлета из марсианской Магнолии' })
-      .first()
       .click();
 
     const modal = page.getByTestId('modal');

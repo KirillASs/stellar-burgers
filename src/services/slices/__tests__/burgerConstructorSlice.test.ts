@@ -7,6 +7,8 @@ import burgerConstructorReducer, {
 
 import type { TConstructorState, TIngredient } from '@utils/types';
 
+const anyString: unknown = expect.any(String);
+
 const bunMock: TIngredient = {
   _id: '643d69a5c3f7b9001cfa093c',
   name: 'Краторная булка N-200i',
@@ -66,8 +68,8 @@ describe('burgerConstructorSlice reducer', () => {
       _id: bunMock._id,
       name: bunMock.name,
       type: 'bun',
+      id: anyString,
     });
-    expect(firstState.bun?.id).toEqual(expect.any(String));
     expect(firstState.ingredients).toEqual([]);
 
     const replacementBun: TIngredient = {
@@ -83,6 +85,8 @@ describe('burgerConstructorSlice reducer', () => {
     expect(secondState.bun).toMatchObject({
       _id: replacementBun._id,
       name: replacementBun.name,
+      type: 'bun',
+      id: anyString,
     });
   });
 
@@ -100,13 +104,13 @@ describe('burgerConstructorSlice reducer', () => {
     expect(stateAfterSecond.ingredients[0]).toMatchObject({
       _id: mainMock1._id,
       name: mainMock1.name,
+      id: anyString,
     });
     expect(stateAfterSecond.ingredients[1]).toMatchObject({
       _id: sauceMock2._id,
       name: sauceMock2.name,
+      id: anyString,
     });
-    expect(stateAfterSecond.ingredients[0].id).toEqual(expect.any(String));
-    expect(stateAfterSecond.ingredients[1].id).toEqual(expect.any(String));
     expect(stateAfterSecond.ingredients[0].id).not.toBe(
       stateAfterSecond.ingredients[1].id
     );
