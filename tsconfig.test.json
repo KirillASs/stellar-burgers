@@ -4,6 +4,6 @@
     "verbatimModuleSyntax": false,
     "types": ["jest", "@testing-library/jest-dom/jest-globals", "vite/client"]
   },
-  "include": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/**/*.d.ts"],
+  "include": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/**/*.d.ts", "src/services/slices/ingredientsSlice.test.jsx"],
   "exclude": []
 }
